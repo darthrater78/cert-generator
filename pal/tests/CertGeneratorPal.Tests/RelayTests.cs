@@ -16,7 +16,7 @@ public sealed class RelayTests : IDisposable
 
     public RelayTests()
     {
-        _v = JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "relay-vectors.json"))).RootElement;
+        _v = JsonElement.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "relay-vectors.json")));
         _device.ImportPkcs8PrivateKey(Bytes("device_private_pkcs8"), out _);
         _relay.ImportPkcs8PrivateKey(Bytes("relay_private_pkcs8"), out _);
         _oneTime.ImportPkcs8PrivateKey(Bytes("one_time_private_pkcs8"), out _);
